@@ -1661,3 +1661,13 @@ The delegated resolver directive calls itself TD-001; this registry already assi
 - **Removal condition:** Remove the `deny.toml` entry as soon as `cargo tree -i astral-tokio-tar` shows no path. That happens when `testcontainers` (or the crate that pulls it) drops or replaces `astral-tokio-tar`.
 - **Changed:** `deny.toml` (`[advisories] ignore`), this register, generated `tasks/DECISIONS-INDEX.md`.
 - **Ratify:** Yes.
+
+### TD-212 — Accept the unmaintained advisories for chrono and chrono-tz
+
+- **Question:** `cargo deny check advisories` fails on RUSTSEC-2026-0543 (`chrono`) and RUSTSEC-2026-0555 (`chrono-tz`), both unmaintained with no safe upgrade. Both ship in the release binary.
+- **Options:** (a) relax the `unmaintained` check; (b) migrate to another date-time library in its own task; (c) accept the two advisory IDs with a reason and a review date.
+- **Decision:** Option (c), approved by the maintainer. The check stays `all`.
+- **Why:** Neither advisory reports a vulnerability, and a migration touches many modules and the `sqlx` and `utoipa` integrations.
+- **Limits:** cargo-deny does not enforce the review date (2027-03-31). Remove an entry when the crate is replaced or maintained again.
+- **Changed:** `deny.toml`, this register, `tasks/DECISIONS-INDEX.md`.
+- **Ratify:** Yes.
