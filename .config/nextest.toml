@@ -14,7 +14,6 @@ not (
     | binary_id(eq-identity::api_me)
     | binary_id(eq-identity::api_people)
     | binary_id(eq-identity::api_reset)
-    | (binary_id(eq-api::tenant) & (test(=suspended_is_read_only) | test(=unprovisioned_gate)))
     | (binary_id(eq-core::policy_store) & test(=policy_init_merges_preset_patch_once))
     | (binary_id(eq-identity::api_auth) & test(=login_success))
 )

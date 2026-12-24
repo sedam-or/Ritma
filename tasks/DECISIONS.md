@@ -1661,3 +1661,12 @@ The delegated resolver directive calls itself TD-001; this registry already assi
 - **Removal condition:** Remove the `deny.toml` entry as soon as `cargo tree -i astral-tokio-tar` shows no path. That happens when `testcontainers` (or the crate that pulls it) drops or replaces `astral-tokio-tar`.
 - **Changed:** `deny.toml` (`[advisories] ignore`), this register, generated `tasks/DECISIONS-INDEX.md`.
 - **Ratify:** Yes.
+
+### TD-211 — The setup gate covers the API, not the static SPA
+
+- **Question:** T-104 says every path except health, meta and setup returns 503 before setup. FE-01 and the e2e smoke test require the SPA shell to load, and a fresh install currently returns JSON 503 at `/`.
+- **Options:** (a) keep the gate on every path and serve a separate setup page; (b) gate `/api` paths only.
+- **Decision:** Option (b).
+- **Why:** The embedded files are public and hold no tenant data. Every tenant API route stays blocked.
+- **Changed:** `crates/eq-api/src/tenant.rs`, its tests, `.config/nextest.toml`, T-104a.
+- **Ratify:** Yes.
