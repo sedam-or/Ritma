@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sedam-or/Equalizer-Stake/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sedam-or/Equalizer-Stake/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/sedam-or/Ritma/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sedam-or/Ritma/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Lisensi: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-005EB9"></a>
   <a href="ROADMAP.md"><img alt="Status: pra-rilis" src="https://img.shields.io/badge/status-pre--release-AA5F04"></a>
 </p>
@@ -21,20 +21,20 @@
 <p align="center"><a href="README.md">Read in English</a></p>
 
 > [!IMPORTANT]
-> **Ritma masih pra-rilis. Belum ada yang bisa dipasang.** Spesifikasinya sudah lengkap dan implementasi dimulai dari milestone M0. Demo, cloud dan unduhan di bawah aktif mulai v1.0. Pantau progres di [ROADMAP.md](ROADMAP.md) dan [tasks/INDEX.md](tasks/INDEX.md), atau *watch* repositori ini untuk rilis.
+> **Ritma masih pra-rilis. Belum ada yang bisa dipasang oleh sekolah.** Yang sudah berjalan, baru lewat API: login, undangan, reset kata sandi, data orang dan peran, isolasi tenant, aturan berversi, pengaktifan modul, dan log audit berantai hash. Penjadwalan dikerjakan berikutnya; tagihan, absensi, dan layar aplikasi web belum dibuat. Bagian di bawah menjelaskan rancangan v1.0. Pantau progres di [ROADMAP.md](ROADMAP.md) dan [tasks/INDEX.md](tasks/INDEX.md).
 
-**Coba demo** · **Mulai gratis di cloud** · **[Pasang sendiri](#pasang-sendiri)** · Unduh untuk Windows / macOS / Linux *(mulai v1.0)*
+**Direncanakan untuk v1.0:** demo online, cloud, pemasangan sendiri, dan unduhan desktop.
 
 <!-- GIF setup 3 langkah ditaruh di sini setelah wizard setup ada (milestone M3, brand/BRAND.md §8). -->
 
-## Kenapa Ritma
+## Kenapa Ritma (rancangan v1.0)
 
 Kebanyakan sekolah kecil berjalan dengan WhatsApp, spreadsheet dan buku absen kertas. Semuanya lancar sampai dua les jatuh di ruang yang sama, wali murid membayar dengan nominal yang salah, atau satu-satunya orang yang paham spreadsheet sedang cuti. Ritma mengganti tumpukan itu dengan satu sistem yang mengikuti aturan **Anda**.
 
 - **Siapkan sekolah Anda dalam tiga langkah.** Pilih template, nyalakan fitur yang dibutuhkan, cek aturannya. Setiap aturan punya nilai bawaan yang aman, jadi "Lanjut, Lanjut, Selesai" sudah menghasilkan sekolah yang siap jalan. Targetnya: les pertama terjadwal dalam kurang dari 10 menit. → [spec 01](spec/01-product.md), [spec 05](spec/05-presets-and-setup.md)
-- **Tidak ada jadwal bentrok, dijaga oleh database.** Constraint *exclusion* di PostgreSQL membuat bentrok mustahil terjadi, bukan sekadar jarang. Sebuah tes mengirim 50 pemesanan bersamaan ke satu slot di setiap pull request: tepat satu yang berhasil. → [scheduling](spec/modules/scheduling.md), [TST-05](spec/12-testing.md)
+- **Tidak ada jadwal bentrok, dijaga oleh database.** Constraint *exclusion* di PostgreSQL akan membuat bentrok mustahil terjadi, bukan sekadar jarang. Tes penerimaannya mengirim 50 pemesanan bersamaan ke satu slot, dan hanya satu yang boleh berhasil (belum dibuat, milestone M2). → [scheduling](spec/modules/scheduling.md), [TST-05](spec/12-testing.md)
 - **Aturan Anda, dalam bahasa sehari-hari.** SPP, tanggal jatuh tempo, denda, jam operasional, kredit pembatalan dan radius absensi adalah pengaturan, bukan kode. Setiap layar aturan menjelaskan artinya dalam satu kalimat, dan tagihan lama tetap memakai aturan saat tagihan itu dibuat. → [spec 04](spec/04-policy-engine.md)
-- **Dibuat untuk cara kerja sekolah kecil.** Pengingat WhatsApp dengan cadangan email dan notifikasi di aplikasi, satu tagihan per wali untuk semua anaknya, kode referensi transfer, serta Bahasa Indonesia dan Inggris sejak hari pertama. → [billing](spec/modules/billing.md), [notifikasi](spec/modules/notify.md)
+- **Dibuat untuk cara kerja sekolah kecil.** Pengingat WhatsApp dengan cadangan email dan notifikasi di aplikasi, satu tagihan per wali untuk semua anaknya, kode referensi transfer, serta Bahasa Indonesia dan Inggris saat diluncurkan. → [billing](spec/modules/billing.md), [notifikasi](spec/modules/notify.md)
 - **Data Anda, Anda yang pilih tempatnya.** Software yang sama berjalan di PC resepsionis, server sendiri atau cloud kami. Ekspor semua data kapan saja dan pindah di antaranya. → [spec 14](spec/14-distribution.md)
 
 ## Untuk siapa
@@ -96,7 +96,7 @@ Satu binary ditambah PostgreSQL. Pilih yang paling cocok (tersedia mulai v1.0):
 - **Template sekali klik:** Railway, Render, DigitalOcean, Coolify, CasaOS, YunoHost.
 - **Aplikasi desktop** untuk PC sekolah (Windows, macOS, Linux), dengan akses aman dari HP guru dan wali murid.
 
-Semua pilihan berakhir di setup tiga langkah yang sama. Setiap rilis ditandatangani dengan cosign dan dilengkapi SBOM serta *build provenance* ([spec 26](spec/26-containers-and-caching.md)).
+Semua pilihan berakhir di setup tiga langkah yang sama. Setiap rilis akan ditandatangani dengan cosign dan dilengkapi SBOM serta *build provenance* ([spec 26](spec/26-containers-and-caching.md)).
 
 ## Dibangun dengan
 

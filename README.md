@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sedam-or/Equalizer-Stake/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sedam-or/Equalizer-Stake/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/sedam-or/Ritma/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sedam-or/Ritma/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-005EB9"></a>
   <a href="ROADMAP.md"><img alt="Status: pre-release" src="https://img.shields.io/badge/status-pre--release-AA5F04"></a>
 </p>
@@ -21,20 +21,20 @@
 <p align="center"><a href="README.id.md">Baca dalam Bahasa Indonesia</a></p>
 
 > [!IMPORTANT]
-> **Ritma is pre-release. There is nothing to install yet.** The specification is complete and the implementation starts with milestone M0. The demo, cloud and downloads below go live at v1.0. Follow progress in [ROADMAP.md](ROADMAP.md) and [tasks/INDEX.md](tasks/INDEX.md), or watch the repository for releases.
+> **Ritma is pre-release. There is nothing to install for a school yet.** Working today, in the API only: sign-in, invitations, password reset, people and roles, tenant isolation, versioned policies, module toggles and a hash-chained audit log. Scheduling is next; billing, attendance and the web app screens are not built. The sections below describe what v1.0 is designed to do. Follow progress in [ROADMAP.md](ROADMAP.md) and [tasks/INDEX.md](tasks/INDEX.md).
 
-**Try the demo** · **Start free in the cloud** · **[Self-host](#self-host)** · Download for Windows / macOS / Linux *(at v1.0)*
+**Planned for v1.0:** hosted demo, cloud, self-hosting and desktop downloads.
 
 <!-- Hero GIF of the 3-step setup goes here once the setup wizard exists (milestone M3, brand/BRAND.md §8). -->
 
-## Why Ritma
+## Why Ritma (the v1.0 design)
 
 Most small schools run on WhatsApp, spreadsheets and a paper attendance book. It works until two lessons land in the same room, a parent pays the wrong amount, or the person who knows the spreadsheet is on leave. Ritma replaces that pile with one system that follows **your** rules.
 
 - **Set up your school in three steps.** Pick a template, switch on the features you need, review the rules. Every rule has a safe default, so "Next, Next, Finish" gives you a working school. The target is your first lesson booked in under 10 minutes. → [spec 01](spec/01-product.md), [spec 05](spec/05-presets-and-setup.md)
-- **No double bookings, enforced by the database.** A PostgreSQL exclusion constraint makes a clash impossible, not just unlikely. A test fires 50 simultaneous bookings at one slot on every pull request: exactly one succeeds. → [scheduling](spec/modules/scheduling.md), [TST-05](spec/12-testing.md)
+- **No double bookings, enforced by the database.** A PostgreSQL exclusion constraint will make a clash impossible, not just unlikely. The acceptance test fires 50 simultaneous bookings at one slot, and exactly one may succeed (not built yet, milestone M2). → [scheduling](spec/modules/scheduling.md), [TST-05](spec/12-testing.md)
 - **Your rules, in plain words.** Fees, due dates, late fees, opening hours, cancellation credits and the check-in radius are settings, not code. Each rule screen tells you what it means in a sentence, and old invoices keep the rules they were issued under. → [spec 04](spec/04-policy-engine.md)
-- **Made for how small schools really work.** WhatsApp reminders with email and in-app fallback, one invoice per parent for all their children, transfer reference codes, and Indonesian and English from day one. → [billing](spec/modules/billing.md), [notifications](spec/modules/notify.md)
+- **Made for how small schools really work.** WhatsApp reminders with email and in-app fallback, one invoice per parent for all their children, transfer reference codes, and Indonesian and English at launch. → [billing](spec/modules/billing.md), [notifications](spec/modules/notify.md)
 - **Your data, your choice of home.** The same software runs on the front-desk PC, your own server or our cloud. Export everything at any time and move between them. → [spec 14](spec/14-distribution.md)
 
 ## Who it is for
@@ -96,7 +96,7 @@ One binary plus PostgreSQL. Pick the option that suits you (available from v1.0)
 - **One-click templates:** Railway, Render, DigitalOcean, Coolify, CasaOS, YunoHost.
 - **Desktop app** for the school's PC (Windows, macOS, Linux), with secure access from teachers' and parents' phones.
 
-Every option ends in the same three-step setup. Releases are signed with cosign and ship an SBOM and build provenance ([spec 26](spec/26-containers-and-caching.md)).
+Every option ends in the same three-step setup. Releases will be signed with cosign and ship an SBOM and build provenance ([spec 26](spec/26-containers-and-caching.md)).
 
 ## Built with
 
