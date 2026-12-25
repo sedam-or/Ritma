@@ -1662,6 +1662,15 @@ The delegated resolver directive calls itself TD-001; this registry already assi
 - **Changed:** `deny.toml` (`[advisories] ignore`), this register, generated `tasks/DECISIONS-INDEX.md`.
 - **Ratify:** Yes.
 
+### TD-211 — The setup gate covers the API, not the static SPA
+
+- **Question:** T-104 says every path except health, meta and setup returns 503 before setup. FE-01 and the e2e smoke test require the SPA shell to load, and a fresh install currently returns JSON 503 at `/`.
+- **Options:** (a) keep the gate on every path and serve a separate setup page; (b) gate `/api` paths only.
+- **Decision:** Option (b).
+- **Why:** The embedded files are public and hold no tenant data. Every tenant API route stays blocked.
+- **Changed:** `crates/eq-api/src/tenant.rs`, its tests, `.config/nextest.toml`, T-104a.
+- **Ratify:** Yes.
+
 ### TD-212 — Accept the unmaintained advisories for chrono and chrono-tz
 
 - **Question:** `cargo deny check advisories` fails on RUSTSEC-2026-0543 (`chrono`) and RUSTSEC-2026-0555 (`chrono-tz`), both unmaintained with no safe upgrade. Both ship in the release binary.

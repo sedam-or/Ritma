@@ -32,7 +32,7 @@ pub async fn tenant_guard(
                 return AppError::Locked { until: None }.into_response();
             }
         }
-        TenantCtx::Unprovisioned if !setup_route(&path) => {
+        TenantCtx::Unprovisioned if api_route(&path) && !setup_route(&path) => {
             return AppError::SetupRequired.into_response();
         }
         TenantCtx::Unprovisioned => {}
@@ -40,6 +40,11 @@ pub async fn tenant_guard(
 
     parts.extensions.insert(context);
     next.run(Request::from_parts(parts, body)).await
+}
+
+/// FE-01: the static SPA loads before setup; only the API is gated (TD-211).
+fn api_route(path: &str) -> bool {
+    path == "/api" || path.starts_with("/api/")
 }
 
 fn setup_route(path: &str) -> bool {

@@ -98,8 +98,8 @@ async fn suspended_is_read_only() -> Result<()> {
     assert_eq!(problem_code(write).await?, "locked");
 
     let read = send(app, Method::GET, "/api/v1/people").await?;
-    assert_eq!(read.status(), StatusCode::NOT_FOUND);
-    assert_eq!(problem_code(read).await?, "not_found");
+    // The read passes the tenant gate and reaches the route's own authentication.
+    assert_eq!(read.status(), StatusCode::UNAUTHORIZED);
     Ok(())
 }
 
@@ -112,12 +112,10 @@ async fn unprovisioned_gate() -> Result<()> {
     assert_eq!(problem_code(people).await?, "setup_required");
 
     let root = send(app.clone(), Method::GET, "/").await?;
-    assert_eq!(root.status(), StatusCode::SERVICE_UNAVAILABLE);
-    assert_eq!(problem_code(root).await?, "setup_required");
+    assert_eq!(root.status(), StatusCode::OK);
 
     let meta = send(app.clone(), Method::GET, "/api/v1/meta/app").await?;
-    assert_eq!(meta.status(), StatusCode::NOT_FOUND);
-    assert_eq!(problem_code(meta).await?, "not_found");
+    assert_eq!(meta.status(), StatusCode::OK);
 
     let setup = send(app.clone(), Method::GET, "/api/v1/setup/status").await?;
     assert_eq!(setup.status(), StatusCode::NOT_FOUND);
