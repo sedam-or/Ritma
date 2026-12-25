@@ -1,0 +1,7 @@
+# cargo-audit reads the whole Cargo.lock, including optional crates that are never compiled.
+[advisories]
+ignore = [
+  # libsqlite3-sys: locked as an optional sqlx backend, not in the build graph (PostgreSQL only).
+  # sqlx 0.9 requires <0.38 and the fix is in 0.39. Review by 2027-03-31 (TD-212).
+  "RUSTSEC-2026-0459",
+]

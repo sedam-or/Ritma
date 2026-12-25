@@ -1668,6 +1668,7 @@ The delegated resolver directive calls itself TD-001; this registry already assi
 - **Options:** (a) relax the `unmaintained` check; (b) migrate to another date-time library in its own task; (c) accept the two advisory IDs with a reason and a review date.
 - **Decision:** Option (c), approved by the maintainer. The check stays `all`.
 - **Why:** Neither advisory reports a vulnerability, and a migration touches many modules and the `sqlx` and `utoipa` integrations.
+- **Also accepted, `cargo audit` only:** RUSTSEC-2026-0459 (`libsqlite3-sys` 0.37.0, a vulnerability). `cargo tree --target all -e all -i libsqlite3-sys` finds no path: the crate is only locked as an optional `sqlx` backend and is never compiled. `sqlx` 0.9.1 still requires `<0.38`, and the fix is in 0.39.0. Remove the entry when `sqlx` allows 0.39, and before enabling any SQLite feature, because `cargo audit` no longer reports this ID.
 - **Limits:** cargo-deny does not enforce the review date (2027-03-31). Remove an entry when the crate is replaced or maintained again.
-- **Changed:** `deny.toml`, this register, `tasks/DECISIONS-INDEX.md`.
+- **Changed:** `deny.toml`, `.cargo/audit.toml`, this register, `tasks/DECISIONS-INDEX.md`.
 - **Ratify:** Yes.
